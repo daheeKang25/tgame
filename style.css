@@ -1,0 +1,718 @@
+ @font-face {
+    font-family: 'DosHandwriting';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/DOSPilgiMedium.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DosHandwriting','Nanum Gothic', 'Malgun Gothic', sans-serif;
+    overflow: hidden;
+    background: url('./images/background/start_background.png') center center / cover no-repeat;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 메인 화면 */
+#mainScreen {
+    background:url('./images/background/start_background.png') center center / cover no-repeat;
+}
+
+.title {
+    font-size: 5em;
+    text-align: center;
+    /* stroke */
+    text-shadow:
+        -2px -2px 0 #00796B,
+        2px -2px 0 #00796B,
+        -2px 2px 0 #00796B,
+        2px 2px 0 #00796B,
+        4px 4px 8px rgba(0,0,0,0.3);
+    color: #E0F7FA;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.turtle-image {
+    width: 280px;
+    height: 300px;
+    margin: 20px;
+    animation: swim 4s ease-in-out infinite;
+    image-rendering: pixelated;
+}
+
+@keyframes swim {
+    0%, 100% { transform: translateX(0px) rotate(-5deg); }
+    50% { transform: translateX(20px) rotate(5deg); }
+}
+
+.rule-box {
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    background: rgba(255,255,255,0.5);
+    padding: 20px 40px;
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.rule-box p {
+    font-size: 1.3em;
+    color: #333;
+    margin: 10px 0;
+    display: flex;              
+    align-items: center;        
+    justify-content: center;    
+}
+
+.rule-box p img {         
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    image-rendering: pixelated;
+}
+
+.btn {
+    background: linear-gradient(to bottom, #f8ff6b, #248b7a);
+    color: white;
+    font-family: 'DosHandwriting','Nanum Gothic';
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    border: 3px outset#006a3c;
+    padding: 15px 40px;
+    font-size: 1.5em;
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    margin: 10px;
+}
+
+.btn:hover {
+    -webkit-filter: brightness(1.2) saturate(1.3);
+    filter: brightness(1.2) saturate(1.3);
+    border-style: inset;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.copyright {
+    font-family:Arial, Helvetica, sans-serif;
+    color: #333;
+    font-size: 1em;
+    margin: 10px;
+    text-align: center;
+    position:fixed;
+    bottom: 1px;
+    right: 10px;
+}
+
+.copyright p img {
+    width: 18px;
+    height: 15px;
+    margin-right:2px;
+    margin-top: 5px;
+    image-rendering: pixelated;
+}
+
+/* 스토리 화면 */
+#storyScreen {
+    position: relative;
+    overflow: hidden;
+}
+
+#storyScreen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('./images/background/start_background.png') center center / cover no-repeat;
+    filter:blur(5px);
+    z-index: -1;
+}
+
+.story-container {
+    position: relative;
+    z-index: 1;
+    background: white;
+    -webkit-mask-image: linear-gradient(to top, black 80%, transparent 100%);
+    mask-image: linear-gradient(to top, black 80%, transparent 100%);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.story-text {
+    font-size: 1.5em;
+    line-height: 1.8;
+    color: #333;
+    margin: 20px 0;
+    white-space: pre-line;
+}
+
+.story-text.typing::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* 스토리거북이 */
+.story-turtle {
+    width: 200px;
+    height: 300px;
+    margin: 20px auto;
+    image-rendering: pixelated;
+    display: block;
+}
+
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.story-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    padding: 10px 25px;
+    font-size: 1.1em;
+}
+
+/* 게임 화면 */
+#gameScreen {
+    background: #0066CC;
+    position: relative;
+}
+
+#oceanBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-image: url('./images/background/game_background.png'), url('./images/background/game_background.png');
+    filter:grayscale(20%);
+    background-size: 50% 100%;
+    background-position: 0 0, 100% 0;
+    background-repeat: no-repeat;
+    animation: scrollBg 30s linear infinite;
+    image-rendering: pixelated;
+}
+
+@keyframes scrollBg {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* 바닷속 효과 */
+
+/* 물결 효과 */
+.water-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(transparent 50%, rgba(255, 255, 255, 0.05) 50%);
+    background-size: 100% 20px;
+    animation: waterWave 3s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes waterWave {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(20px); }
+}
+
+/* 거품 효과 */
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    background: radial-gradient(circle at 30% 30%, 
+        rgba(255, 255, 255, 0.4), 
+        rgba(255, 255, 255, 0.2) 40%, 
+        rgba(255, 255, 255, 0.1));
+    border-radius: 50%;
+    animation: bubbleRise linear infinite;
+    pointer-events: none;
+    z-index: 15;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes bubbleRise {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(var(--bubble-drift, 0px));
+    }
+}
+
+/* 빛줄기 효과 */
+.light-ray {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    width: 20px;
+    height: 130%;
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0.4) 0%,
+        rgba(200, 230, 255, 0.3) 10%,
+        rgba(150, 200, 255, 0.15) 30%,
+        rgba(100, 180, 255, 0.08) 60%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform-origin: top center;
+    transform: translateX(-50%) rotate(var(--ray-angle));
+    animation: lightSway 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 3;
+    filter: blur(5px);
+}
+
+@keyframes lightSway {
+    0%, 100% { 
+        opacity: 0.4;
+    }
+    50% { 
+        opacity: 0.8;
+    }
+}
+
+
+/* 물고기 그림자 효과 */
+.fish-shadow {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: fishSwim 15s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes fishSwim {
+    0% {
+        left: -100px;
+        top: 20%;
+    }
+    100% {
+        left: 110%;
+        top: 40%;
+    }
+}
+
+#gameCanvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.turtle-player {
+    position: absolute;
+    left: 100px;
+    width: 400px;
+    height: 250px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    image-rendering: pixelated;
+}
+
+.item {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: 
+        moveLeft 3s linear,
+        spin 1.2s linear infinite,
+        floatUpDown 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    image-rendering: pixelated;
+}
+
+.item img {
+    width: 200px;
+    height: 200px;
+    margin: 0px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+/* 위아래로 둥둥 */
+@keyframes floatUpDown {
+    0%, 100% { 
+        top: 45%; 
+    }
+    50% { 
+        top: 55%; 
+    }
+}
+
+/* 왼쪽 이동 */
+@keyframes moveLeft {
+    from { 
+        left: 100%; 
+    }
+    to { 
+        left: -100px; 
+    }
+}
+
+/* 실제 이미지 */
+.question-item-image {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 20px auto;
+    border: 2px #333;
+    display: block;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* 하트 이펙트 */
+.heart-effect {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: explodeHeart 1.5s ease-out forwards;
+    image-rendering: pixelated;
+}
+
+/* 빈 하트 이펙트*/
+.empty-heart-effect {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: explodeHeart 1.5s ease-out forwards;
+    image-rendering: pixelated;
+}
+
+@keyframes explodeHeart {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: 
+            translate(
+                calc(cos(var(--angle)) * 150px),
+                calc(sin(var(--angle)) * 150px)
+            ) 
+            scale(0.3);
+    }
+}
+
+
+.hearts {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2em;
+    padding: 10px 20px;
+    border-radius: 10px;
+    z-index: 20;
+}
+.hearts img {
+    width: 50px;
+    height: 50px;
+    margin: 0 2px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+.stage-counter {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 400px;
+    height: 80px;
+    line-height:70px;
+    font-size: 4.5em;
+    font-weight: 2000;
+    text-align: left;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #ff8800af;
+    -webkit-text-stroke:1px#260000;
+    z-index: 20;
+}
+
+/* question popup 배경 블러처리 */
+.blur-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.2);
+    z-index: 90;
+    display: none;
+    pointer-events: none;
+
+}
+
+.blur-overlay.show {
+    display: block;
+}
+
+.question-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border: 4px solid #333;
+    border-radius: 0px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    z-index: 100;
+    display: none;
+    max-width: 90%;
+}
+
+.question-popup.show {
+    display: block;
+    animation: popIn 0.3s;
+}
+
+@keyframes popIn {
+    from { transform: translate(-50%, -50%) scale(0); }
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.question-text {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@keyframes pulse {
+    0%, 100% { transfrom: scale(1); }
+    50% { transform: scale(1.05); } 
+}
+
+.btn-yes {
+    background: linear-gradient(to bottom, #58ad5a, #046109);
+    -webkit-animation: pulse 2s infinite;
+    animation: pulse 2s infinite;
+}
+
+.btn-no {
+    background: linear-gradient(to bottom, #c34238, #5f3f3d);
+    -webkit-animation: pulse 2s infinite;
+    animation: pulse 2s infinite;
+}
+
+.result-message {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3em;
+    color: white;
+    -webkit-text-stroke: 1px #000000;
+    text-shadow: 5px,40px,10px #E0F7FA;
+    background: rgba(80, 80, 80, 0);
+    padding: 20px 40px;
+    text-align: justify;
+    display: none;
+    z-index: 90;
+}
+
+.result-message.show {
+    display: block;
+    animation: fadeInOut 2s;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    10%, 90% { opacity: 1; }
+}
+
+/* 엔딩 화면 */
+#endingScreen {
+    background-image: url('./images/game_background.png');
+    filter: grayscale(40%);
+}
+
+.ending-container {
+    background: white;
+    padding: 40px;
+    border-width: 10px;
+    border-color: #333;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.ending-title {
+    font-size: 2.5em;
+    color: #FF6B6B;
+    margin-bottom: 20px;
+}
+
+.ending-text {
+    font-size: 1.3em;
+    line-height: 1.6;
+    color: #333;
+    margin: 20px 0;
+}
+
+.ending-turtle {
+    width: 300px;
+    height: 180px;
+    margin: 20px auto;
+    animation: swim 4s ease-in-out infinite;
+    image-rendering: pixelated;
+}
+
+/* QR 안내 화면 */
+#qrScreen {
+    background-image: url('./images/background/start_background_blur.PNG')
+}
+
+.qr-container {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 60px 40px;
+    border-radius: 0px;
+    border: 10px #333;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.qr-icon {
+    width: 200px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.qr-title {
+    font-size: 2em;
+    color: #00796B;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.qr-text {
+    font-size: 1.5em;
+    line-height: 1.8;
+    color: #333;
+    margin: 20px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+    }
+    .turtle-image {
+        width: 150px;
+        height: 150px;
+    }
+    .btn {
+        font-size: 1.2em;
+        padding: 12px 30px;
+    }
+    .story-text {
+        font-size: 1.2em;
+    }
+    .question-text {
+        font-size: 1.3em;
+    }
+    .qr-icon {
+        font-size: 3em;
+    }
+    .qr-title {
+        font-size: 1.5em;
+    }
+    .qr-text {
+        font-size: 1.2em;
+    }
+}

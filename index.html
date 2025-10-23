@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>엄마 거북이를 찾아서!아기 거북이의 모험</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- 메인 화면 -->
+        <div id="mainScreen" class="screen active">
+            <h1 class="title">엄마 거북이를 찾아서! <p> 아기 거북이의 모험</p></h1>
+            <img src="./images/front_t/default_smile_heart.PNG" class="turtle-image" alt="거북이">
+        <div class="rule-box">
+            <p><strong>게임 규칙</strong></p>
+            <p><img src="./images/mini/jellyfish_mini.png" alt="해파리"> 해파리는 먹어요!</p>
+            <p><img src="./images/mini/plasticbag_mini.png" alt="쓰레기"> 쓰레기는 피해요!</p>
+        </div>
+            <button class="btn" onclick="startStory()">게임 시작하기</button>
+        </div>
+        <div class="copyright">
+            <p><a href="javascript:showQR();"><img src="./images/mini/mini_turtle_wink.PNG" alt="이미지"></a>Copyright 2025. <a href="https://www.hywoman.ac.kr/dept/bigData.html" target="_blank">HY4D.</a> All rights reserved.</p>
+        </div>
+
+        <!-- 스토리 화면 -->
+        <div id="storyScreen" class="screen">
+            <div class="story-container">
+                <img id="storyTurtle" class="story-turtle" src="./images/front_t/default.png" alt="거북이">
+                <p id="storyText" class="story-text"></p>
+                <div class="story-buttons">
+                    <button class="btn btn-small" onclick="previousStory()" id="prevBtn">← 이전</button>
+                    <button class="btn btn-small" onclick="skipStory()">건너뛰기</button>
+                    <button class="btn btn-small" onclick="nextStory()" id="nextBtn">다음 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="gameScreen" class="screen">
+            <div id="oceanBg"></div>
+            <div class="stage-counter">스테이지: <span id="stageNum">1</span>/8</div>
+            <div class="hearts" id="hearts">
+                <img src="./images/mini/full_heart.png" alt="하트">
+                <img src="./images/mini/full_heart.png" alt="하트">
+                <img src="./images/mini/full_heart.png" alt="하트">
+            </div>
+            <div id="gameCanvas">
+                <img id="playerTurtle" class="turtle-player" src="./images/side_t/side_default.png" alt="플레이어 거북이">
+            </div>
+            <div class="result-message" id="resultMsg"></div>
+            <div class="blur-overlay" id="blurOverlay"></div>
+            <div class="question-popup" id="questionPopup">
+                <img id="questionItemImage" class="question-item-image" src="" alt="이미지">
+                <p class="question-text">이것을 먹어도 될까요? 🤔</p>
+                <div class="choice-buttons">
+                    <button class="btn btn-yes" onclick="makeChoice(true)">먹어도 돼! 😋</button>
+                    <button class="btn btn-no" onclick="makeChoice(false)">먹으면 안돼! 🚫</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 엔딩 화면 -->
+        <div id="endingScreen" class="screen">
+            <div class="ending-container">
+                <h2 class="ending-title" id="endingTitle"></h2>
+                <img class="ending-turtle" id="endingTurtle" src="./images/side_t/side_happyheart.png" alt="엔딩 거북이">
+                <p class="ending-text" id="endingText"></p>
+                <button class="btn" onclick="restartGame()">다시 시작하기</button>
+                <button class="btn" onclick="showQR()">여기를 클릭!</button>
+            </div>
+        </div>
+
+        <!-- QR 안내 화면 -->
+        <div id="qrScreen" class="screen">
+            <div class="qr-container">
+                <img class="qr-icon" id="qricon" src="./images/mini/mini_turtle_wink.PNG" alt="미니거북이"></img>
+                <h2 class="qr-title">더 알아보기</h2>
+                <p class="qr-text">두 번째 거북이 모형의<br>QR코드를 스캔해주세요!</p>
+                <p class="qr-text" style="font-size: 1.2em; color: #666; margin-top: 30px;">
+                    해양 쓰레기와 바다거북 보호에 대한<br>더 많은 정보를 확인할 수 있어요 🌊
+                </p>
+                <button class="btn" onclick="goToMain()" style="margin-top: 30px;">메인으로 돌아가기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
